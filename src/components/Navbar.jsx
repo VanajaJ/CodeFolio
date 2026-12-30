@@ -67,7 +67,7 @@ export default function Navbar({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [activeSection, setActiveSection] = useState('about');
 
   useEffect(() => {
     const onScroll = () => {
@@ -82,7 +82,7 @@ export default function Navbar({
         return;
       }
 
-      let current = '';
+      let current = 'about';
       for (const link of NAV_LINKS) {
         const el = document.getElementById(link.id);
         if (el) {
