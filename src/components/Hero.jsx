@@ -2,7 +2,7 @@ import { ArrowRight, Mail, Sparkles, Copy, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { useState } from 'react';
 
-export default function Hero({ profile }) {
+export default function Hero({ profile, onSelectTab }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopySnippet = () => {
@@ -57,19 +57,21 @@ export default function Hero({ profile }) {
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 shadow-lg shadow-indigo-500/25 hover:opacity-95 hover:-translate-y-0.5 transition-all"
+              <button
+                type="button"
+                onClick={() => onSelectTab?.('projects')}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 shadow-lg shadow-indigo-500/25 hover:opacity-95 hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 Explore Projects
                 <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold glass glass-hover text-slate-800 dark:text-slate-100"
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectTab?.('contact')}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold glass glass-hover text-slate-800 dark:text-slate-100 cursor-pointer"
               >
                 Get in Touch
-              </a>
+              </button>
             </div>
 
             {/* Social Row */}
