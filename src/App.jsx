@@ -21,7 +21,6 @@ import {
 const STORAGE_KEY = 'codefolio-data-v1';
 const OWNER_KEY = 'codefolio-owner-unlocked';
 const OWNER_PIN = import.meta.env.VITE_ADMIN_PIN || '1234';
-const VALID_TABS = ['about', 'skills', 'projects', 'timeline', 'contact'];
 
 const DEFAULT_DATA = {
   profile: PROFILE,
@@ -36,12 +35,6 @@ export default function App() {
     if (typeof window === 'undefined') return true;
     const saved = localStorage.getItem('codefolio-theme');
     return saved ? saved === 'dark' : true;
-  });
-
-  const [activeTab, setActiveTab] = useState(() => {
-    if (typeof window === 'undefined') return 'about';
-    const hash = window.location.hash.replace('#', '');
-    return VALID_TABS.includes(hash) ? hash : 'about';
   });
 
   const [portfolioData, setPortfolioData] = useState(() => {
@@ -104,12 +97,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOwner]);
 
-  const handleSelectTab = (tabId) => {
-    setActiveTab(tabId);
-    window.history.replaceState(null, '', `#${tabId}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleUnlockSubmit = (e) => {
     e.preventDefault();
     if (pinInput === OWNER_PIN) {
@@ -135,61 +122,27 @@ export default function App() {
     localStorage.removeItem(STORAGE_KEY);
   };
 
-  // Map each tab ID to its content (easy to extend with future tabs)
-  const renderTabContent = () => {
-    switch (activeTab) {
-      case 'about':
-        return (
-          <>
-            <Hero profile={portfolioData.profile} onSelectTab={handleSelectTab} />
-            <About profile={portfolioData.profile} />
-          </>
-        );
-      case 'skills':
-        return (
-          <div className="pt-20 sm:pt-24">
-            <Skills
-              skills={portfolioData.skills}
-              techPills={portfolioData.techPills}
-            />
-          </div>
-        );
-      case 'projects':
-        return (
-          <div className="pt-20 sm:pt-24">
-            <Projects projects={portfolioData.projects} />
-          </div>
-        );
-      case 'timeline':
-        return (
-          <div className="pt-20 sm:pt-24">
-            <Timeline timeline={portfolioData.timeline} />
-          </div>
-        );
-      case 'contact':
-        return (
-          <div className="pt-20 sm:pt-24">
-            <Contact profile={portfolioData.profile} />
-          </div>
-        );
-      default:
-        return null;
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col relative selection:bg-indigo-500/30">
       <Navbar
         profile={portfolioData.profile}
         isDark={isDark}
         isOwner={isOwner}
-        activeTab={activeTab}
-        onSelectTab={handleSelectTab}
         onToggleTheme={() => setIsDark((d) => !d)}
         onOpenEditor={() => setEditorOpen(true)}
         onLockOwner={handleLockOwner}
       />
-      <main className="flex-1">{renderTabContent()}</main>
+      <main className="flex-1">
+        <Hero profile={portfolioData.profile} />
+        <About profile={portfolioData.profile} />
+        <Skills
+          skills={portfolioData.skills}
+          techPills={portfolioData.techPills}
+        />
+        <Projects projects={portfolioData.projects} />
+        <Timeline timeline={portfolioData.timeline} />
+        <Contact profile={portfolioData.profile} />
+      </main>
       <Footer profile={portfolioData.profile} />
       <ScrollButton />
 
