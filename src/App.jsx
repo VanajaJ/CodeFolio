@@ -1,0 +1,221 @@
+import { useState, useEffect } from 'react';
+import { Lock, X } from 'lucide-react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Timeline from './components/Timeline';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import ScrollButton from './components/ScrollButton';
+import PortfolioEditor from './components/PortfolioEditor';
+import {
+  PROFILE,
+  SKILLS,
+  TECH_PILLS,
+  PROJECTS,
+  TIMELINE,
+} from './data/portfolioData';
+
+const STORAGE_KEY = 'codefolio-data-v1';
+const OWNER_KEY = 'codefolio-owner-unlocked';
+const OWNER_PIN = import.meta.env.VITE_ADMIN_PIN || '1234';
+
+const DEFAULT_DATA = {
+  profile: PROFILE,
+  skills: SKILLS,
+  techPills: TECH_PILLS,
+  projects: PROJECTS,
+  timeline: TIMELINE,
+};
+
+export default function App() {
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const saved = localStorage.getItem('codefolio-theme');
+    return saved ? saved === 'dark' : true;
+  });
+
+  const [portfolioData, setPortfolioData] = useState(() => {
+    if (typeof window === 'undefined') return DEFAULT_DATA;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? { ...DEFAULT_DATA, ...JSON.parse(saved) } : DEFAULT_DATA;
+    } catch {
+      return DEFAULT_DATA;
+    }
+  });
+
+  const [isOwner, setIsOwner] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return sessionStorage.getItem(OWNER_KEY) === '1';
+  });
+
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [unlockModalOpen, setUnlockModalOpen] = useState(false);
+  const [pinInput, setPinInput] = useState('');
+  const [pinError, setPinError] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    localStorage.setItem('codefolio-theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [portfolioData]);
+
+  // Owner-only shortcut: Ctrl+Shift+E (or ?admin=1 in URL)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('admin') === '1' && !isOwner) {
+      setUnlockModalOpen(true);
+    }
+
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        if (isOwner) {
+          setEditorOpen((prev) => !prev);
+        } else {
+          setUnlockModalOpen(true);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOwner]);
+
+  const handleUnlockSubmit = (e) => {
+    e.preventDefault();
+    if (pinInput === OWNER_PIN) {
+      setIsOwner(true);
+      sessionStorage.setItem(OWNER_KEY, '1');
+      setUnlockModalOpen(false);
+      setEditorOpen(true);
+      setPinInput('');
+      setPinError(false);
+    } else {
+      setPinError(true);
+    }
+  };
+
+  const handleLockOwner = () => {
+    setIsOwner(false);
+    setEditorOpen(false);
+    sessionStorage.removeItem(OWNER_KEY);
+  };
+
+  const handleReset = () => {
+    setPortfolioData(DEFAULT_DATA);
+    localStorage.removeItem(STORAGE_KEY);
+  };
+
+  return (
+    <div className="min-h-screen relative selection:bg-indigo-500/30">
+      <Navbar
+        profile={portfolioData.profile}
+        isDark={isDark}
+        isOwner={isOwner}
+        onToggleTheme={() => setIsDark((d) => !d)}
+        onOpenEditor={() => setEditorOpen(true)}
+        onLockOwner={handleLockOwner}
+      />
+      <main>
+        <Hero profile={portfolioData.profile} />
+        <About profile={portfolioData.profile} />
+        <Skills
+          skills={portfolioData.skills}
+          techPills={portfolioData.techPills}
+        />
+        <Projects projects={portfolioData.projects} />
+        <Timeline timeline={portfolioData.timeline} />
+        <Contact profile={portfolioData.profile} />
+      </main>
+      <Footer profile={portfolioData.profile} />
+      <ScrollButton />
+
+      {isOwner && (
+        <PortfolioEditor
+          isOpen={editorOpen}
+          onClose={() => setEditorOpen(false)}
+          data={portfolioData}
+          onChange={setPortfolioData}
+          onReset={handleReset}
+        />
+      )}
+
+      {/* Owner Passcode Modal (hidden from public visitors) */}
+      {unlockModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+          onClick={() => setUnlockModalOpen(false)}
+        >
+          <form
+            onSubmit={handleUnlockSubmit}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-3xl glass bg-white/95 dark:bg-[#0c1020]/95 p-6 shadow-2xl space-y-4 relative"
+          >
+            <button
+              type="button"
+              onClick={() => setUnlockModalOpen(false)}
+              aria-label="Close"
+              className="absolute top-4 right-4 p-1.5 rounded-xl glass text-slate-500 hover:text-rose-500 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-3">
+              <span className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500">
+                <Lock className="w-4 h-4" />
+              </span>
+              <div>
+                <h3 className="font-bold text-base">Owner Access</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Enter your PIN to edit portfolio details.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <input
+                type="password"
+                autoFocus
+                value={pinInput}
+                onChange={(e) => {
+                  setPinInput(e.target.value);
+                  setPinError(false);
+                }}
+                placeholder="Enter PIN (default: 1234)"
+                className="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm font-mono"
+              />
+              {pinError && (
+                <p className="text-xs text-rose-500 font-medium">
+                  Incorrect PIN. Please try again.
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-2.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:opacity-95 cursor-pointer"
+            >
+              Unlock Editor
+            </button>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}
