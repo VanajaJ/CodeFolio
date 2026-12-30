@@ -12,6 +12,7 @@ import {
   FolderGit2,
   Briefcase,
   Mail,
+  ExternalLink,
 } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -156,6 +157,15 @@ export default function Navbar({
                 </a>
               );
             })}
+            <a
+              href="https://thecodefolio.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/40 shadow-sm shadow-amber-500/15 hover:bg-amber-500/25 transition-all"
+            >
+              <span>CodeFolio</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           {/* Actions */}
@@ -240,6 +250,16 @@ export default function Navbar({
                 </a>
               );
             })}
+            <a
+              href="https://thecodefolio.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/40 transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>CodeFolio</span>
+            </a>
             <a
               href="#contact"
               onClick={() => {
