@@ -1,6 +1,74 @@
 import { ArrowRight, Mail, Sparkles, Copy, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+
+function AnimatedStatValue({ value, duration = 1400 }) {
+  const match = String(value).match(/^([^0-9]*)(\d+)(.*)$/);
+  const [count, setCount] = useState(0);
+  const [started, setStarted] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !match) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [value]);
+
+  useEffect(() => {
+    if (!started || !match) return;
+    const target = parseInt(match[2], 10);
+    if (target === 0) {
+      setCount(0);
+      return;
+    }
+
+    let rafId;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(eased * target));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [started, value, duration]);
+
+  if (!match) {
+    return (
+      <span ref={ref} className="inline-block animate-pulse">
+        {value}
+      </span>
+    );
+  }
+
+  const [, prefix, , suffix] = match;
+  return (
+    <span ref={ref}>
+      {prefix}
+      {started ? count : 0}
+      {suffix}
+    </span>
+  );
+}
 
 export default function Hero({ profile }) {
   const [copied, setCopied] = useState(false);
@@ -180,7 +248,7 @@ export default function Hero({ profile }) {
               className="glass glass-hover rounded-2xl p-5 text-center"
             >
               <div className="text-2xl sm:text-3xl font-extrabold gradient-text">
-                {stat.value}
+                <AnimatedStatValue value={stat.value} />
               </div>
               <div className="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
                 {stat.label}
