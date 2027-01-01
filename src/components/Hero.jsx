@@ -189,12 +189,12 @@ export default function Hero({ profile }) {
                   </span>
                 </div>
 
-                {/* Hero Illustration */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070913]">
+                {/* Hero Illustration / Profile Image */}
+                <div className="relative w-full max-h-[420px] overflow-hidden bg-[#070913] flex items-center justify-center">
                   <img
                     src={profile.heroImage || '/hero-illustration.jpg'}
                     alt={`${profile.name} developer workspace`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="w-full max-h-[420px] object-contain group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                   />
                 </div>
 
