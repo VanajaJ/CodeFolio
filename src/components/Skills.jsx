@@ -1,6 +1,9 @@
 export default function Skills({ skills, techPills }) {
   return (
-    <section id="skills" className="py-5 sm:py-6 scroll-mt-20">
+    <section
+      id="skills"
+      className="py-8 sm:py-12 lg:min-h-[calc(100vh-5rem)] lg:flex lg:flex-col lg:justify-center scroll-mt-20"
+    >
       <div className="w-full px-5 sm:px-8 lg:px-12 space-y-6">
         <div className="max-w-2xl space-y-3">
           <span className="font-mono text-xs uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">
