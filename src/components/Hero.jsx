@@ -170,18 +170,15 @@ export default function Hero({ profile }) {
           </div>
 
           {/* Right Glassmorphic Image Card */}
-          <div className="lg:col-span-5 min-w-0">
-            <div className="relative group">
+          <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
+            <div className="relative group w-fit max-w-full">
               <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500/30 via-purple-500/30 to-cyan-500/30 blur-xl opacity-70 group-hover:opacity-95 transition-opacity" />
-              <div className="relative rounded-2xl glass overflow-hidden">
-                {/* Hero Illustration / Profile Image */}
-                <div className="relative w-full max-h-[420px] overflow-hidden bg-[#070913] flex items-center justify-center">
-                  <img
-                    src={profile.heroImage || '/hero-illustration.jpg'}
-                    alt={`${profile.name} developer workspace`}
-                    className="w-full max-h-[420px] object-contain group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-                  />
-                </div>
+              <div className="relative rounded-3xl glass overflow-hidden">
+                <img
+                  src={profile.heroImage || '/hero-illustration.jpg'}
+                  alt={`${profile.name} developer workspace`}
+                  className="block max-h-[420px] w-auto max-w-full object-contain group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                />
               </div>
             </div>
           </div>
