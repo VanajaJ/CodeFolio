@@ -193,19 +193,17 @@ export default function Hero({ profile }) {
             </div>
           </div>
 
-          {/* Right Transparent Cutout / Hero Image */}
-          <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-center lg:pr-10">
-            <div className="relative group w-fit max-w-full">
-              <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 blur-3xl opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none" />
-              <img
-                src={profile.heroImage || '/hero-illustration.jpg'}
-                alt={`${profile.name} developer portrait`}
-                style={{
-                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                }}
-                className="relative block max-h-[430px] w-auto max-w-full object-contain drop-shadow-[0_18px_30px_rgba(79,70,229,0.2)] group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-              />
+          {/* Right Framed Portrait Card */}
+          <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
+            <div className="relative group w-full max-w-[430px]">
+              <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity pointer-events-none" />
+              <div className="relative aspect-[4/4.3] w-full rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/15 dark:shadow-black/50 border border-slate-200/80 dark:border-white/10 bg-[#0b0f1e]">
+                <img
+                  src={profile.heroImage || '/hero-illustration.jpg'}
+                  alt={`${profile.name} portrait`}
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                />
+              </div>
             </div>
           </div>
         </div>
