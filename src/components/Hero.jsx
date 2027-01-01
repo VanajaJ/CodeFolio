@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, Sparkles } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { useState, useEffect, useRef } from 'react';
 
@@ -174,21 +174,6 @@ export default function Hero({ profile }) {
             <div className="relative group">
               <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500/30 via-purple-500/30 to-cyan-500/30 blur-xl opacity-70 group-hover:opacity-95 transition-opacity" />
               <div className="relative rounded-2xl glass overflow-hidden">
-                {/* Window Bar */}
-                <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200/70 dark:border-white/[0.08] bg-slate-100/60 dark:bg-white/[0.02]">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-rose-400/90" />
-                    <span className="w-3 h-3 rounded-full bg-amber-400/90" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-400/90" />
-                    <span className="ml-2 font-mono text-xs text-slate-500 dark:text-slate-400">
-                      workspace.preview
-                    </span>
-                  </div>
-                  <span className="font-mono text-[11px] text-indigo-500 dark:text-indigo-400">
-                    {profile.handle}
-                  </span>
-                </div>
-
                 {/* Hero Illustration / Profile Image */}
                 <div className="relative w-full max-h-[420px] overflow-hidden bg-[#070913] flex items-center justify-center">
                   <img
@@ -196,15 +181,6 @@ export default function Hero({ profile }) {
                     alt={`${profile.name} developer workspace`}
                     className="w-full max-h-[420px] object-contain group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                   />
-                </div>
-
-                {/* Footer Badge */}
-                <div className="px-5 py-3 border-t border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-                    React + Vite + Tailwind
-                  </span>
-                  <span className="font-mono">v2026.1</span>
                 </div>
               </div>
             </div>
