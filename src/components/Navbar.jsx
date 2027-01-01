@@ -21,7 +21,7 @@ const NAV_LINKS = [
     href: '#about',
     icon: Sparkles,
     activeClass:
-      'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 animate-tab-glow',
+      'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 shadow-sm shadow-indigo-500/15',
   },
   {
     id: 'skills',
@@ -29,7 +29,7 @@ const NAV_LINKS = [
     href: '#skills',
     icon: Cpu,
     activeClass:
-      'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/40 shadow-sm shadow-cyan-500/15 animate-tab-float',
+      'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/40 shadow-sm shadow-cyan-500/15',
   },
   {
     id: 'projects',
@@ -37,7 +37,7 @@ const NAV_LINKS = [
     href: '#projects',
     icon: Layers,
     activeClass:
-      'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/40 shadow-sm shadow-purple-500/15 animate-tab-pop',
+      'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/40 shadow-sm shadow-purple-500/15',
   },
   {
     id: 'timeline',
@@ -45,7 +45,7 @@ const NAV_LINKS = [
     href: '#timeline',
     icon: Award,
     activeClass:
-      'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/40 shadow-sm shadow-emerald-500/15 animate-tab-sway',
+      'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/40 shadow-sm shadow-emerald-500/15',
   },
   {
     id: 'contact',
@@ -53,7 +53,7 @@ const NAV_LINKS = [
     href: '#contact',
     icon: MessageSquare,
     activeClass:
-      'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40 animate-tab-heartbeat',
+      'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40 shadow-sm shadow-rose-500/15',
   },
 ];
 
@@ -61,13 +61,14 @@ export default function Navbar({
   profile,
   isDark,
   isOwner,
+  activeSection,
+  onActiveSectionChange,
   onToggleTheme,
   onOpenEditor,
   onLockOwner,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
 
   useEffect(() => {
     const onScroll = () => {
@@ -77,7 +78,7 @@ export default function Navbar({
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 40;
       if (atBottom) {
-        setActiveSection('contact');
+        onActiveSectionChange?.('contact');
         return;
       }
 
@@ -91,16 +92,16 @@ export default function Navbar({
           }
         }
       }
-      setActiveSection(current);
+      onActiveSectionChange?.(current);
     };
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [onActiveSectionChange]);
 
   const scrollToSection = (id) => {
-    setActiveSection(id);
+    onActiveSectionChange?.(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -144,7 +145,7 @@ export default function Navbar({
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setActiveSection(link.id)}
+                  onClick={() => onActiveSectionChange?.(link.id)}
                   className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm transition-all border ${
                     isActive
                       ? `${link.activeClass} font-semibold`
@@ -226,7 +227,7 @@ export default function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={() => {
-                    setActiveSection(link.id);
+                    onActiveSectionChange?.(link.id);
                     setMobileOpen(false);
                   }}
                   className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm transition-colors border ${
@@ -243,7 +244,7 @@ export default function Navbar({
             <a
               href="#contact"
               onClick={() => {
-                setActiveSection('contact');
+                onActiveSectionChange?.('contact');
                 setMobileOpen(false);
               }}
               className="sm:hidden mt-2 px-4 py-2.5 rounded-full text-center text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500"

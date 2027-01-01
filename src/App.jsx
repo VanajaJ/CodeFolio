@@ -54,6 +54,7 @@ export default function App() {
   });
 
   const [editorOpen, setEditorOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('about');
   const [unlockModalOpen, setUnlockModalOpen] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
@@ -129,6 +130,8 @@ export default function App() {
         profile={portfolioData.profile}
         isDark={isDark}
         isOwner={isOwner}
+        activeSection={activeSection}
+        onActiveSectionChange={setActiveSection}
         onToggleTheme={() => setIsDark((d) => !d)}
         onOpenEditor={() => setEditorOpen(true)}
         onLockOwner={handleLockOwner}
@@ -138,22 +141,32 @@ export default function App() {
           <Hero profile={portfolioData.profile} />
         </div>
         <Reveal delay={50}>
-          <About profile={portfolioData.profile} />
+          <div className={activeSection === 'about' ? 'tab-anim-about' : ''}>
+            <About profile={portfolioData.profile} />
+          </div>
         </Reveal>
         <Reveal delay={80}>
-          <Skills
-            skills={portfolioData.skills}
-            techPills={portfolioData.techPills}
-          />
+          <div className={activeSection === 'skills' ? 'tab-anim-skills' : ''}>
+            <Skills
+              skills={portfolioData.skills}
+              techPills={portfolioData.techPills}
+            />
+          </div>
         </Reveal>
         <Reveal delay={80}>
-          <Projects projects={portfolioData.projects} />
+          <div className={activeSection === 'projects' ? 'tab-anim-projects' : ''}>
+            <Projects projects={portfolioData.projects} />
+          </div>
         </Reveal>
         <Reveal delay={80}>
-          <Timeline timeline={portfolioData.timeline} />
+          <div className={activeSection === 'timeline' ? 'tab-anim-timeline' : ''}>
+            <Timeline timeline={portfolioData.timeline} />
+          </div>
         </Reveal>
         <Reveal delay={80}>
-          <Contact profile={portfolioData.profile} />
+          <div className={activeSection === 'contact' ? 'tab-anim-contact' : ''}>
+            <Contact profile={portfolioData.profile} />
+          </div>
         </Reveal>
       </main>
       <Reveal delay={50}>
