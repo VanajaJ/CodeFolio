@@ -18,9 +18,6 @@ export default function About({ profile }) {
       <div className="w-full px-5 sm:px-8 lg:px-12 space-y-8">
         {/* Top Header + Intro */}
         <div className="space-y-3 w-full">
-          <span className="font-mono text-xs uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">
-            01 / About Me
-          </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
             About <span className="gradient-text">{profile.name}</span>
           </h2>
