@@ -112,7 +112,19 @@ export default function Hero({ profile }) {
       />
 
       <div className="w-full px-5 sm:px-8 lg:px-12 relative">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Hero Banner Card */}
+        <div className="relative rounded-3xl glass overflow-hidden p-6 sm:p-10 lg:p-12 bg-gradient-to-br from-indigo-500/[0.07] via-purple-500/[0.04] to-cyan-500/[0.08]">
+          {/* Banner Inner Decorative Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl"
+          />
+
+          <div className="relative grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Copy */}
           <div ref={heroTextRef} className="lg:col-span-7 min-w-0 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -193,19 +205,22 @@ export default function Hero({ profile }) {
             </div>
           </div>
 
-          {/* Right Framed Portrait Card */}
-          <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
-            <div className="relative group w-full max-w-[430px]">
-              <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity pointer-events-none" />
-              <div className="relative aspect-[4/4.3] w-full rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/15 dark:shadow-black/50 border border-slate-200/80 dark:border-white/10 bg-[#0b0f1e]">
-                <img
-                  src={profile.heroImage || '/hero-illustration.jpg'}
-                  alt={`${profile.name} portrait`}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                />
-              </div>
+          {/* Right Transparent Cutout / Hero Image */}
+          <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-center lg:pr-6">
+            <div className="relative group w-fit max-w-full">
+              <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 blur-3xl opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none" />
+              <img
+                src={profile.heroImage || '/hero-illustration.jpg'}
+                alt={`${profile.name} developer portrait`}
+                style={{
+                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                }}
+                className="relative block max-h-[420px] w-auto max-w-full object-contain drop-shadow-[0_18px_30px_rgba(79,70,229,0.2)] group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+              />
             </div>
           </div>
+        </div>
         </div>
 
         {/* Stats Strip */}
