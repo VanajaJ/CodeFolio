@@ -170,7 +170,7 @@ export default function Hero({ profile }) {
           </div>
 
           {/* Right Transparent Cutout / Hero Image */}
-          <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
+          <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-center lg:pr-10">
             <div className="relative group w-fit max-w-full">
               <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 blur-3xl opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none" />
               <img
