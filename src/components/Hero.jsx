@@ -114,7 +114,7 @@ export default function Hero({ profile }) {
   return (
     <section
       id="top"
-      className="relative pt-24 pb-8 sm:pt-28 sm:pb-10 lg:min-h-[78vh] flex flex-col justify-center overflow-hidden"
+      className="relative pt-24 pb-6 sm:pt-28 sm:pb-8 overflow-hidden"
     >
       {/* Ambient Gradient Orbs */}
       <div
@@ -220,21 +220,21 @@ export default function Hero({ profile }) {
                   maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
                   WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
                 }}
-                className="relative block max-h-[420px] sm:max-h-[480px] lg:max-h-[540px] w-auto max-w-full object-contain drop-shadow-[0_18px_30px_rgba(79,70,229,0.2)] group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                className="relative block max-h-[380px] sm:max-h-[420px] lg:max-h-[440px] w-auto max-w-full object-contain drop-shadow-[0_18px_30px_rgba(79,70,229,0.2)] group-hover:scale-[1.02] transition-transform duration-700 ease-out"
               />
             </div>
           </div>
         </div>
 
         {/* Stats Strip */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
           {profile.stats.map((stat, idx) => {
             const style = STAT_STYLES[idx % STAT_STYLES.length];
             const Icon = style.icon;
             return (
               <div
                 key={stat.label}
-                className="glass glass-hover rounded-2xl p-6 text-center flex flex-col items-center gap-2.5"
+                className="glass glass-hover rounded-2xl p-5 text-center flex flex-col items-center gap-2"
               >
                 <span
                   className={`w-11 h-11 rounded-full flex items-center justify-center ${style.iconBg}`}
