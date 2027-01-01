@@ -223,11 +223,11 @@ export default function PortfolioEditor({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/15"
       onClick={onClose}
     >
       <aside
-        className="w-full max-w-2xl h-full bg-slate-50 dark:bg-[#0b0f1e] border-l border-slate-200 dark:border-white/10 flex flex-col shadow-2xl"
+        className="w-full md:w-1/2 h-full bg-slate-50 dark:bg-[#0b0f1e] border-l border-slate-200 dark:border-white/10 flex flex-col shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
