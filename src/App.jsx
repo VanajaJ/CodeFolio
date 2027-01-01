@@ -42,7 +42,20 @@ export default function App() {
     if (typeof window === 'undefined') return DEFAULT_DATA;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? { ...DEFAULT_DATA, ...JSON.parse(saved) } : DEFAULT_DATA;
+      if (!saved) return DEFAULT_DATA;
+      const parsed = JSON.parse(saved);
+      const filteredStats = parsed?.profile?.stats
+        ? parsed.profile.stats.filter((s) => s.label !== 'Coffee Cups')
+        : DEFAULT_DATA.profile.stats;
+      return {
+        ...DEFAULT_DATA,
+        ...parsed,
+        profile: {
+          ...DEFAULT_DATA.profile,
+          ...parsed.profile,
+          stats: filteredStats,
+        },
+      };
     } catch {
       return DEFAULT_DATA;
     }
