@@ -79,7 +79,7 @@ function AnimatedStatValue({ value, duration = 1400 }) {
 
 export default function Hero({ profile }) {
   const heroTextRef = useRef(null);
-  const [heroVisible, setHeroVisible] = useState(true);
+  const [heroVisible, setHeroVisible] = useState(false);
 
   useEffect(() => {
     const el = heroTextRef.current;
