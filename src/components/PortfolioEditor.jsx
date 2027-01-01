@@ -466,20 +466,27 @@ export default function PortfolioEditor({
 
               <div className="space-y-2 pt-2">
                 <label className="text-xs font-mono text-slate-500">Hero Stats</label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {data.profile.stats.map((stat, idx) => (
                     <div key={idx} className="glass rounded-xl p-3 space-y-2">
                       <input
                         className={inputCls}
                         value={stat.value}
                         onChange={(e) => updateStat(idx, 'value', e.target.value)}
-                        placeholder="Value"
+                        placeholder="Value (e.g. 3+)"
                       />
                       <input
                         className={inputCls}
                         value={stat.label}
                         onChange={(e) => updateStat(idx, 'label', e.target.value)}
                         placeholder="Label"
+                      />
+                      <textarea
+                        rows={2}
+                        className={inputCls}
+                        value={stat.subtext || ''}
+                        onChange={(e) => updateStat(idx, 'subtext', e.target.value)}
+                        placeholder="Short description"
                       />
                     </div>
                   ))}
