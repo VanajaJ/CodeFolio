@@ -32,15 +32,18 @@ export default function About({ profile }) {
 
         {/* 2-Column Image + Details */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Image */}
-          <div className="lg:col-span-4 min-w-0">
+          {/* Left Image with Offset Layered Shadow */}
+          <div className="lg:col-span-4 min-w-0 pr-4 pb-4">
             <div className="relative group">
-              <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-indigo-500/20 via-purple-500/15 to-cyan-500/20 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity pointer-events-none" />
-              <div className="relative rounded-2xl glass overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-4 translate-y-4 rounded-xl bg-slate-950 dark:bg-gradient-to-br dark:from-indigo-500 dark:to-cyan-500 transition-transform duration-500 group-hover:translate-x-5 group-hover:translate-y-5"
+              />
+              <div className="relative rounded-xl overflow-hidden shadow-xl transition-transform duration-500 group-hover:-translate-x-1 group-hover:-translate-y-1">
                 <img
                   src={HERO_DEFAULT_IMAGE}
                   alt={`${profile.name} workspace`}
-                  className="w-full aspect-square object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                  className="w-full aspect-[4/3] object-cover"
                 />
               </div>
             </div>
