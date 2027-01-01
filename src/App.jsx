@@ -9,6 +9,7 @@ import Timeline from './components/Timeline';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollButton from './components/ScrollButton';
+import Reveal from './components/Reveal';
 import PortfolioEditor from './components/PortfolioEditor';
 import {
   PROFILE,
@@ -133,17 +134,31 @@ export default function App() {
         onLockOwner={handleLockOwner}
       />
       <main className="flex-1">
-        <Hero profile={portfolioData.profile} />
-        <About profile={portfolioData.profile} />
-        <Skills
-          skills={portfolioData.skills}
-          techPills={portfolioData.techPills}
-        />
-        <Projects projects={portfolioData.projects} />
-        <Timeline timeline={portfolioData.timeline} />
-        <Contact profile={portfolioData.profile} />
+        <div className="animate-fade-in-up">
+          <Hero profile={portfolioData.profile} />
+        </div>
+        <Reveal delay={50}>
+          <About profile={portfolioData.profile} />
+        </Reveal>
+        <Reveal delay={80}>
+          <Skills
+            skills={portfolioData.skills}
+            techPills={portfolioData.techPills}
+          />
+        </Reveal>
+        <Reveal delay={80}>
+          <Projects projects={portfolioData.projects} />
+        </Reveal>
+        <Reveal delay={80}>
+          <Timeline timeline={portfolioData.timeline} />
+        </Reveal>
+        <Reveal delay={80}>
+          <Contact profile={portfolioData.profile} />
+        </Reveal>
       </main>
-      <Footer profile={portfolioData.profile} />
+      <Reveal delay={50}>
+        <Footer profile={portfolioData.profile} />
+      </Reveal>
       <ScrollButton />
 
       {isOwner && (
