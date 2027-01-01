@@ -45,7 +45,7 @@ export function readImageAsAsset(file, maxWidth = 1200) {
  * Removes the outer background from a portrait image using edge flood-fill
  * with smooth alpha feathering, returning a transparent PNG Data URL.
  */
-export function removeImageBackground(imageSrc, tolerance = 48) {
+export function removeImageBackground(imageSrc, tolerance = 30) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -104,12 +104,12 @@ export function removeImageBackground(imageSrc, tolerance = 48) {
         }
       };
 
-      // Seed flood-fill from all 4 outer edges
+      // Seed flood-fill from top, left, and right edges only (never bottom, so torso/clothing is preserved)
       for (let x = 0; x < w; x++) {
         pushIfBg(x, 0);
-        pushIfBg(x, h - 1);
       }
-      for (let y = 0; y < h; y++) {
+      const sideLimit = Math.floor(h * 0.85);
+      for (let y = 0; y < sideLimit; y++) {
         pushIfBg(0, y);
         pushIfBg(w - 1, y);
       }
