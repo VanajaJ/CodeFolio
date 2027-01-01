@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Layout, Server, Wrench } from 'lucide-react';
 
 const CATEGORY_META = {
@@ -31,10 +31,56 @@ function getProficiencyLabel(level) {
 function CircularMeter({ level, strokeColor }) {
   const radius = 20;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (level / 100) * circumference;
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [displayLevel, setDisplayLevel] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+        } else {
+          setInView(false);
+          setDisplayLevel(0);
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [level]);
+
+  useEffect(() => {
+    if (!inView) return;
+    let rafId;
+    const duration = 1100;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayLevel(Math.round(eased * level));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, level]);
+
+  const offset = circumference - (displayLevel / 100) * circumference;
 
   return (
-    <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+    <div
+      ref={ref}
+      className="relative w-12 h-12 flex items-center justify-center shrink-0"
+    >
       <svg className="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
         <circle
           cx="24"
@@ -55,11 +101,10 @@ function CircularMeter({ level, strokeColor }) {
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
-          className="transition-all duration-700 ease-out"
         />
       </svg>
       <span className="absolute font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100">
-        {level}%
+        {displayLevel}%
       </span>
     </div>
   );
