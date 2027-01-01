@@ -45,7 +45,13 @@ export default function App() {
       if (!saved) return DEFAULT_DATA;
       const parsed = JSON.parse(saved);
       const filteredStats = parsed?.profile?.stats
-        ? parsed.profile.stats.filter((s) => s.label !== 'Coffee Cups')
+        ? parsed.profile.stats
+            .filter((s) => s.label !== 'Coffee Cups')
+            .map((s, idx) => ({
+              ...s,
+              subtext:
+                s.subtext || DEFAULT_DATA.profile.stats[idx]?.subtext || '',
+            }))
         : DEFAULT_DATA.profile.stats;
       return {
         ...DEFAULT_DATA,
