@@ -78,6 +78,24 @@ function AnimatedStatValue({ value, duration = 1400 }) {
 }
 
 export default function Hero({ profile }) {
+  const heroTextRef = useRef(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+
+  useEffect(() => {
+    const el = heroTextRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setHeroVisible(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="top"
@@ -96,7 +114,7 @@ export default function Hero({ profile }) {
       <div className="w-full px-5 sm:px-8 lg:px-12 relative">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Copy */}
-          <div className="lg:col-span-7 min-w-0 space-y-6">
+          <div ref={heroTextRef} className="lg:col-span-7 min-w-0 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-slate-700 dark:text-slate-300">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -113,7 +131,13 @@ export default function Hero({ profile }) {
               Hi, I&apos;m{' '}
               <span className="gradient-text">{profile.name}</span>.
               <br />
-              <span className="text-slate-700 dark:text-slate-200 font-bold text-3xl sm:text-4xl lg:text-5xl">
+              <span
+                className={`inline-block text-slate-700 dark:text-slate-200 font-bold text-3xl sm:text-4xl lg:text-5xl transition-all duration-700 ease-out delay-150 ${
+                  heroVisible
+                    ? 'opacity-100 translate-x-0'
+                    : 'opacity-0 -translate-x-10'
+                }`}
+              >
                 {profile.role}
               </span>
             </h1>
