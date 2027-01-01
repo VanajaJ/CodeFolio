@@ -410,6 +410,14 @@ export default function PortfolioEditor({
                     onChange={(e) => updateProfile('linkedin', e.target.value)}
                   />
                 </div>
+                <div className="space-y-1 sm:col-span-2">
+                  <label className="text-xs font-mono text-slate-500">X / Twitter URL</label>
+                  <input
+                    className={inputCls}
+                    value={data.profile.twitter || ''}
+                    onChange={(e) => updateProfile('twitter', e.target.value)}
+                  />
+                </div>
               </div>
 
               {/* Hero / Profile Image Upload & Save */}
