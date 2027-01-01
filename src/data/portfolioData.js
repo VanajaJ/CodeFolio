@@ -14,7 +14,6 @@ export const PROFILE = {
     { label: 'Years Coding', value: '3+' },
     { label: 'Projects Shipped', value: '20+' },
     { label: 'Tech Stack', value: '15+' },
-    { label: 'Coffee Cups', value: '∞' },
   ],
 };
 

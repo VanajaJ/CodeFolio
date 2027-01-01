@@ -248,7 +248,7 @@ export default function Hero({ profile }) {
         </div>
 
         {/* Stats Strip */}
-        <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {profile.stats.map((stat) => (
             <div
               key={stat.label}
