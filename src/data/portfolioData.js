@@ -6,6 +6,7 @@ export const PROFILE = {
   bio: `I'm a passionate software developer focused on building modern web experiences that balance clean architecture with thoughtful design. I love turning complex problems into intuitive, high-performance interfaces using React, TypeScript, Node.js, and modern cloud tooling.`,
   location: 'Available Worldwide · Remote',
   availability: 'Open to opportunities',
+  heroImage: '/hero-illustration.jpg',
   email: 'hello@vanaja.dev',
   github: 'https://github.com',
   linkedin: 'https://linkedin.com',

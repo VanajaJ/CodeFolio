@@ -5,20 +5,21 @@ import {
   Trash2,
   RotateCcw,
   Download,
-  User,
-  Wrench,
-  FolderGit2,
-  Briefcase,
+  Sparkles,
+  Cpu,
+  Layers,
+  Award,
   Check,
   Copy,
+  Upload,
 } from 'lucide-react';
 import { PROJECT_CATEGORIES } from '../data/portfolioData';
 
 const TABS = [
-  { id: 'profile', label: 'Profile', icon: User },
-  { id: 'skills', label: 'Skills', icon: Wrench },
-  { id: 'projects', label: 'Projects', icon: FolderGit2 },
-  { id: 'timeline', label: 'Timeline', icon: Briefcase },
+  { id: 'profile', label: 'Profile', icon: Sparkles },
+  { id: 'skills', label: 'Skills', icon: Cpu },
+  { id: 'projects', label: 'Projects', icon: Layers },
+  { id: 'timeline', label: 'Timeline', icon: Award },
 ];
 
 export default function PortfolioEditor({
@@ -39,6 +40,18 @@ export default function PortfolioEditor({
       ...data,
       profile: { ...data.profile, [field]: value },
     });
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        updateProfile('heroImage', reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const updateStat = (index, field, value) => {
@@ -356,6 +369,49 @@ export default function PortfolioEditor({
                     value={data.profile.linkedin}
                     onChange={(e) => updateProfile('linkedin', e.target.value)}
                   />
+                </div>
+              </div>
+
+              {/* Hero / Profile Image Upload & Save */}
+              <div className="space-y-2 pt-2">
+                <label className="text-xs font-mono text-slate-500">
+                  Hero / Profile Image
+                </label>
+                <div className="glass rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-4">
+                  <img
+                    src={data.profile.heroImage || '/hero-illustration.jpg'}
+                    alt="Hero preview"
+                    className="w-28 h-18 object-cover rounded-xl border border-slate-200 dark:border-white/10 shrink-0"
+                  />
+                  <div className="flex-1 w-full space-y-2">
+                    <input
+                      className={inputCls}
+                      value={data.profile.heroImage || ''}
+                      onChange={(e) => updateProfile('heroImage', e.target.value)}
+                      placeholder="Paste image URL or upload below"
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:opacity-95 cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>Upload Image</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleImageUpload}
+                          className="hidden"
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateProfile('heroImage', '/hero-illustration.jpg')
+                        }
+                        className="px-3 py-1.5 rounded-full glass text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-rose-500 cursor-pointer"
+                      >
+                        Reset Default
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
 

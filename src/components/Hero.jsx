@@ -192,7 +192,7 @@ export default function Hero({ profile }) {
                 {/* Hero Illustration */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070913]">
                   <img
-                    src="/hero-illustration.jpg"
+                    src={profile.heroImage || '/hero-illustration.jpg'}
                     alt={`${profile.name} developer workspace`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
