@@ -1,4 +1,4 @@
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Code2, Rocket, Cpu } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { useState, useEffect, useRef } from 'react';
 
@@ -76,6 +76,21 @@ function AnimatedStatValue({ value, duration = 1400 }) {
     </span>
   );
 }
+
+const STAT_STYLES = [
+  {
+    icon: Code2,
+    iconBg: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400',
+  },
+  {
+    icon: Rocket,
+    iconBg: 'bg-purple-500/15 text-purple-600 dark:text-purple-400',
+  },
+  {
+    icon: Cpu,
+    iconBg: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400',
+  },
+];
 
 export default function Hero({ profile }) {
   const heroTextRef = useRef(null);
@@ -212,20 +227,34 @@ export default function Hero({ profile }) {
         </div>
 
         {/* Stats Strip */}
-        <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {profile.stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="glass glass-hover rounded-2xl p-5 text-center"
-            >
-              <div className="text-2xl sm:text-3xl font-extrabold gradient-text">
-                <AnimatedStatValue value={stat.value} />
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {profile.stats.map((stat, idx) => {
+            const style = STAT_STYLES[idx % STAT_STYLES.length];
+            const Icon = style.icon;
+            return (
+              <div
+                key={stat.label}
+                className="glass glass-hover rounded-2xl p-6 text-center flex flex-col items-center gap-2.5"
+              >
+                <span
+                  className={`w-11 h-11 rounded-full flex items-center justify-center ${style.iconBg}`}
+                >
+                  <Icon className="w-5 h-5" />
+                </span>
+                <div className="text-3xl sm:text-4xl font-extrabold tracking-tight gradient-text">
+                  <AnimatedStatValue value={stat.value} />
+                </div>
+                <div className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                  {stat.label}
+                </div>
+                {stat.subtext && (
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed">
+                    {stat.subtext}
+                  </p>
+                )}
               </div>
-              <div className="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
-                {stat.label}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

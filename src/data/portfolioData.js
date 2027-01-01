@@ -12,9 +12,21 @@ export const PROFILE = {
   linkedin: 'https://linkedin.com',
   twitter: 'https://x.com',
   stats: [
-    { label: 'Years Coding', value: '3+' },
-    { label: 'Projects Shipped', value: '20+' },
-    { label: 'Tech Stack', value: '15+' },
+    {
+      label: 'Years Coding',
+      value: '3+',
+      subtext: 'Building scalable web apps & clean user interfaces',
+    },
+    {
+      label: 'Projects Shipped',
+      value: '20+',
+      subtext: 'Full-stack & frontend products delivered end-to-end',
+    },
+    {
+      label: 'Tech Stack',
+      value: '15+',
+      subtext: 'Modern frameworks, APIs, databases & cloud tools',
+    },
   ],
 };
 
