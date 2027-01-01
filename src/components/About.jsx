@@ -17,7 +17,7 @@ export default function About({ profile }) {
     <section id="about" className="pt-10 pb-8 sm:pt-14 sm:pb-12 scroll-mt-20">
       <div className="w-full px-5 sm:px-8 lg:px-12 space-y-8">
         {/* Top Header + Intro */}
-        <div className="space-y-3 max-w-4xl">
+        <div className="space-y-3 w-full">
           <span className="font-mono text-xs uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">
             01 / About Me
           </span>
