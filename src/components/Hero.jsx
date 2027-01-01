@@ -10,13 +10,15 @@ function AnimatedStatValue({ value, duration = 1400 }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !match) return;
+    if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setStarted(true);
-          observer.unobserve(el);
+        } else {
+          setStarted(false);
+          setCount(0);
         }
       },
       { threshold: 0.2 }
@@ -54,7 +56,12 @@ function AnimatedStatValue({ value, duration = 1400 }) {
 
   if (!match) {
     return (
-      <span ref={ref} className="inline-block animate-pulse">
+      <span
+        ref={ref}
+        className={`inline-block transition-transform duration-500 ${
+          started ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
+        }`}
+      >
         {value}
       </span>
     );
