@@ -21,7 +21,7 @@ const NAV_LINKS = [
     href: '#about',
     icon: Sparkles,
     activeClass:
-      'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 shadow-sm shadow-indigo-500/15',
+      'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 animate-tab-glow',
   },
   {
     id: 'skills',
@@ -29,7 +29,7 @@ const NAV_LINKS = [
     href: '#skills',
     icon: Cpu,
     activeClass:
-      'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/40 shadow-sm shadow-cyan-500/15',
+      'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/40 shadow-sm shadow-cyan-500/15 animate-tab-float',
   },
   {
     id: 'projects',
@@ -37,7 +37,7 @@ const NAV_LINKS = [
     href: '#projects',
     icon: Layers,
     activeClass:
-      'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/40 shadow-sm shadow-purple-500/15',
+      'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/40 shadow-sm shadow-purple-500/15 animate-tab-pop',
   },
   {
     id: 'timeline',
@@ -45,7 +45,7 @@ const NAV_LINKS = [
     href: '#timeline',
     icon: Award,
     activeClass:
-      'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/40 shadow-sm shadow-emerald-500/15',
+      'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/40 shadow-sm shadow-emerald-500/15 animate-tab-sway',
   },
   {
     id: 'contact',
@@ -53,7 +53,7 @@ const NAV_LINKS = [
     href: '#contact',
     icon: MessageSquare,
     activeClass:
-      'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40 shadow-sm shadow-rose-500/15',
+      'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40 animate-tab-heartbeat',
   },
 ];
 

@@ -68,6 +68,56 @@
   }
 }
 
+@keyframes tabGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(99 102 241 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px rgb(99 102 241 / 0.45);
+  }
+}
+
+@keyframes tabFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes tabPop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes tabSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes tabHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(244 63 94 / 0.35);
+  }
+  40% {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px 2px rgb(244 63 94 / 0.4);
+  }
+}
+
 .animate-float-slow {
   animation: floatSlow 9s ease-in-out infinite;
 }
@@ -80,6 +130,26 @@
   animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.animate-tab-glow {
+  animation: tabGlow 2s ease-in-out infinite;
+}
+
+.animate-tab-float {
+  animation: tabFloat 1.8s ease-in-out infinite;
+}
+
+.animate-tab-pop {
+  animation: tabPop 1.8s ease-in-out infinite;
+}
+
+.animate-tab-sway {
+  animation: tabSway 2s ease-in-out infinite;
+}
+
+.animate-tab-heartbeat {
+  animation: tabHeartbeat 1.6s ease-in-out infinite;
+}
+
 .gradient-text {
   background-size: 200% 200%;
   animation: gradientFlow 6s ease infinite;
@@ -89,6 +159,11 @@
   .animate-float-slow,
   .animate-float-slower,
   .animate-fade-in-up,
+  .animate-tab-glow,
+  .animate-tab-float,
+  .animate-tab-pop,
+  .animate-tab-sway,
+  .animate-tab-heartbeat,
   .gradient-text {
     animation: none !important;
   }
