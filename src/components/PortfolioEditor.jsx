@@ -14,6 +14,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { PROJECT_CATEGORIES } from '../data/portfolioData';
+import { HERO_DEFAULT_IMAGE, readImageAsAsset } from '../assets/projectAssets';
 
 const TABS = [
   { id: 'profile', label: 'Profile', icon: Sparkles },
@@ -42,16 +43,26 @@ export default function PortfolioEditor({
     });
   };
 
-  const handleImageUpload = (e) => {
+  const handleImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateProfile('heroImage', reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      const assetUrl = await readImageAsAsset(file);
+      updateProfile('heroImage', assetUrl);
+    } catch {
+      // Ignore invalid image
+    }
+  };
+
+  const handleProjectImageUpload = async (index, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const assetUrl = await readImageAsAsset(file, 960);
+      updateProject(index, 'image', assetUrl);
+    } catch {
+      // Ignore invalid image
+    }
   };
 
   const updateStat = (index, field, value) => {
@@ -379,7 +390,7 @@ export default function PortfolioEditor({
                 </label>
                 <div className="glass rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-4">
                   <img
-                    src={data.profile.heroImage || '/hero-illustration.jpg'}
+                    src={data.profile.heroImage || HERO_DEFAULT_IMAGE}
                     alt="Hero preview"
                     className="w-28 h-18 object-cover rounded-xl border border-slate-200 dark:border-white/10 shrink-0"
                   />
@@ -404,7 +415,7 @@ export default function PortfolioEditor({
                       <button
                         type="button"
                         onClick={() =>
-                          updateProfile('heroImage', '/hero-illustration.jpg')
+                          updateProfile('heroImage', HERO_DEFAULT_IMAGE)
                         }
                         className="px-3 py-1.5 rounded-full glass text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-rose-500 cursor-pointer"
                       >
@@ -589,6 +600,36 @@ export default function PortfolioEditor({
                       onChange={(e) => updateProject(idx, 'liveUrl', e.target.value)}
                       placeholder="Live URL"
                     />
+                  </div>
+
+                  {/* Project Asset Image Upload */}
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    {proj.image && (
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        className="w-16 h-10 object-cover rounded-lg border border-slate-200 dark:border-white/10"
+                      />
+                    )}
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:opacity-95 cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{proj.image ? 'Change Image' : 'Upload Project Image'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleProjectImageUpload(idx, e)}
+                        className="hidden"
+                      />
+                    </label>
+                    {proj.image && (
+                      <button
+                        type="button"
+                        onClick={() => updateProject(idx, 'image', '')}
+                        className="px-2.5 py-1 rounded-full glass text-xs text-rose-500 cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}

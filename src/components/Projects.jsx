@@ -72,16 +72,23 @@ export default function Projects({ projects }) {
                 <div
                   className={`h-36 rounded-xl bg-gradient-to-br ${project.gradient} border border-white/10 p-4 flex flex-col justify-between relative overflow-hidden`}
                 >
-                  <div className="flex items-center justify-between">
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
+                  <div className="flex items-center justify-between relative z-10">
                     <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-white/70 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-200">
                       {project.category}
                     </span>
-                    <span className="font-mono text-xs text-slate-600 dark:text-slate-300">
+                    <span className="font-mono text-xs text-slate-600 dark:text-slate-300 bg-white/60 dark:bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-md">
                       {project.year}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-slate-700 dark:text-slate-200 opacity-80">
+                  <div className="flex items-center justify-between relative z-10">
+                    <span className="font-mono text-xs text-slate-700 dark:text-slate-200 opacity-80 bg-white/60 dark:bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-md">
                       /{project.id}
                     </span>
                     <ArrowUpRight className="w-4 h-4 text-slate-700 dark:text-slate-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -152,6 +159,16 @@ export default function Projects({ projects }) {
                 {selectedProject.title}
               </h3>
             </div>
+
+            {selectedProject.image && (
+              <div className="rounded-2xl overflow-hidden border border-slate-200/70 dark:border-white/10 max-h-64">
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
 
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
               {selectedProject.fullDesc}
