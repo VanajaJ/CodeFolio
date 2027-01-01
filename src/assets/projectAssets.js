@@ -1,5 +1,5 @@
 // Centralized Project Assets Module
-export const HERO_DEFAULT_IMAGE = '/hero-illustration.jpg';
+export const HERO_DEFAULT_IMAGE = './hero-illustration.jpg';
 
 /**
  * Reads a user-selected image File as a Data URL.

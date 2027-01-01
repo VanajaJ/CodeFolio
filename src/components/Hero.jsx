@@ -214,7 +214,7 @@ export default function Hero({ profile }) {
             <div className="relative group w-fit max-w-full">
               <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 blur-3xl opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none" />
               <img
-                src={profile.heroImage || '/hero-illustration.jpg'}
+                src={profile.heroImage || './hero-illustration.jpg'}
                 alt={`${profile.name} developer portrait`}
                 style={{
                   maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
