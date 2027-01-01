@@ -169,15 +169,15 @@ export default function Hero({ profile }) {
             </div>
           </div>
 
-          {/* Right Glassmorphic Image Card */}
+          {/* Right Transparent Cutout / Hero Image */}
           <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
             <div className="relative group w-fit max-w-full">
-              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500/30 via-purple-500/30 to-cyan-500/30 blur-xl opacity-70 group-hover:opacity-95 transition-opacity" />
-              <div className="relative rounded-3xl glass overflow-hidden">
+              <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none" />
+              <div className="relative overflow-hidden rounded-3xl">
                 <img
                   src={profile.heroImage || '/hero-illustration.jpg'}
-                  alt={`${profile.name} developer workspace`}
-                  className="block max-h-[420px] w-auto max-w-full object-contain group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                  alt={`${profile.name} developer portrait`}
+                  className="block max-h-[430px] w-auto max-w-full object-contain drop-shadow-[0_20px_35px_rgba(79,70,229,0.22)] group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                 />
               </div>
             </div>

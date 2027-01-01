@@ -12,9 +12,14 @@ import {
   Check,
   Copy,
   Upload,
+  Wand2,
 } from 'lucide-react';
 import { PROJECT_CATEGORIES } from '../data/portfolioData';
-import { HERO_DEFAULT_IMAGE, readImageAsAsset } from '../assets/projectAssets';
+import {
+  HERO_DEFAULT_IMAGE,
+  readImageAsAsset,
+  removeImageBackground,
+} from '../assets/projectAssets';
 
 const TABS = [
   { id: 'profile', label: 'Profile', icon: Sparkles },
@@ -48,9 +53,20 @@ export default function PortfolioEditor({
     if (!file) return;
     try {
       const assetUrl = await readImageAsAsset(file);
-      updateProfile('heroImage', assetUrl);
+      const cutoutUrl = await removeImageBackground(assetUrl);
+      updateProfile('heroImage', cutoutUrl);
     } catch {
       // Ignore invalid image
+    }
+  };
+
+  const handleRemoveHeroBg = async () => {
+    const src = data.profile.heroImage || HERO_DEFAULT_IMAGE;
+    try {
+      const cutoutUrl = await removeImageBackground(src);
+      updateProfile('heroImage', cutoutUrl);
+    } catch {
+      // Ignore errors
     }
   };
 
@@ -412,6 +428,15 @@ export default function PortfolioEditor({
                           className="hidden"
                         />
                       </label>
+                      <button
+                        type="button"
+                        onClick={handleRemoveHeroBg}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:border-indigo-400/50 cursor-pointer"
+                        title="Remove solid background so only the person shows"
+                      >
+                        <Wand2 className="w-3.5 h-3.5" />
+                        <span>Remove BG</span>
+                      </button>
                       <button
                         type="button"
                         onClick={() =>
