@@ -38,7 +38,7 @@ export default function About({ profile }) {
               />
               <div className="relative rounded-xl overflow-hidden shadow-xl transition-transform duration-500 group-hover:-translate-x-1 group-hover:-translate-y-1">
                 <img
-                  src={HERO_DEFAULT_IMAGE}
+                  src={profile.aboutImage || HERO_DEFAULT_IMAGE}
                   alt={`${profile.name} workspace`}
                   className="w-full aspect-[4/3] object-cover"
                 />
@@ -75,7 +75,8 @@ export default function About({ profile }) {
             </div>
 
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              Dedicated to writing clean, maintainable code and crafting intuitive, high-performance web interfaces. Always eager to collaborate on modern full-stack products, design systems, and impactful developer tools.
+              {profile.aboutSummary ||
+                'Dedicated to writing clean, maintainable code and crafting intuitive, high-performance web interfaces. Always eager to collaborate on modern full-stack products, design systems, and impactful developer tools.'}
             </p>
           </div>
         </div>

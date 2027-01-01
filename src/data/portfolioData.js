@@ -10,6 +10,9 @@ export const PROFILE = {
   phone: '+91 98765 43210',
   degree: 'B.S. Computer Science',
   city: 'Remote · India',
+  aboutImage: '/hero-illustration.jpg',
+  aboutSummary:
+    'Dedicated to writing clean, maintainable code and crafting intuitive, high-performance web interfaces. Always eager to collaborate on modern full-stack products, design systems, and impactful developer tools.',
   heroImage: '/hero-illustration.jpg',
   email: 'hello@vanaja.dev',
   github: 'https://github.com',

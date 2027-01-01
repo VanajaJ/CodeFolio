@@ -6,6 +6,7 @@ import {
   RotateCcw,
   Download,
   Sparkles,
+  FileText,
   Cpu,
   Layers,
   Award,
@@ -23,6 +24,7 @@ import {
 
 const TABS = [
   { id: 'profile', label: 'Profile', icon: Sparkles },
+  { id: 'about', label: 'About', icon: FileText },
   { id: 'skills', label: 'Skills', icon: Cpu },
   { id: 'projects', label: 'Projects', icon: Layers },
   { id: 'timeline', label: 'Timeline', icon: Award },
@@ -67,6 +69,17 @@ export default function PortfolioEditor({
       updateProfile('heroImage', cutoutUrl);
     } catch {
       // Ignore errors
+    }
+  };
+
+  const handleAboutImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const assetUrl = await readImageAsAsset(file, 960);
+      updateProfile('aboutImage', assetUrl);
+    } catch {
+      // Ignore invalid image
     }
   };
 
@@ -470,6 +483,117 @@ export default function PortfolioEditor({
                       />
                     </div>
                   ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ABOUT TAB */}
+          {activeTab === 'about' && (
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <label className="text-xs font-mono text-slate-500">
+                  About Intro Paragraph
+                </label>
+                <textarea
+                  rows={3}
+                  className={inputCls}
+                  value={data.profile.bio}
+                  onChange={(e) => updateProfile('bio', e.target.value)}
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="text-xs font-mono text-slate-500">Website</label>
+                  <input
+                    className={inputCls}
+                    value={data.profile.website || ''}
+                    onChange={(e) => updateProfile('website', e.target.value)}
+                    placeholder="vanaja.dev"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-mono text-slate-500">Degree</label>
+                  <input
+                    className={inputCls}
+                    value={data.profile.degree || ''}
+                    onChange={(e) => updateProfile('degree', e.target.value)}
+                    placeholder="B.S. Computer Science"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-mono text-slate-500">Phone</label>
+                  <input
+                    className={inputCls}
+                    value={data.profile.phone || ''}
+                    onChange={(e) => updateProfile('phone', e.target.value)}
+                    placeholder="+91 98765 43210"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-mono text-slate-500">City</label>
+                  <input
+                    className={inputCls}
+                    value={data.profile.city || ''}
+                    onChange={(e) => updateProfile('city', e.target.value)}
+                    placeholder="Remote · India"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-mono text-slate-500">
+                  About Closing Summary
+                </label>
+                <textarea
+                  rows={3}
+                  className={inputCls}
+                  value={data.profile.aboutSummary || ''}
+                  onChange={(e) => updateProfile('aboutSummary', e.target.value)}
+                />
+              </div>
+
+              {/* About Image Upload */}
+              <div className="space-y-2 pt-1">
+                <label className="text-xs font-mono text-slate-500">
+                  About Section Image
+                </label>
+                <div className="glass rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-4">
+                  <img
+                    src={data.profile.aboutImage || HERO_DEFAULT_IMAGE}
+                    alt="About preview"
+                    className="w-28 h-20 object-cover rounded-xl border border-slate-200 dark:border-white/10 shrink-0"
+                  />
+                  <div className="flex-1 w-full space-y-2">
+                    <input
+                      className={inputCls}
+                      value={data.profile.aboutImage || ''}
+                      onChange={(e) => updateProfile('aboutImage', e.target.value)}
+                      placeholder="Paste image URL or upload below"
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:opacity-95 cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>Upload Image</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleAboutImageUpload}
+                          className="hidden"
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateProfile('aboutImage', HERO_DEFAULT_IMAGE)
+                        }
+                        className="px-3 py-1.5 rounded-full glass text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-rose-500 cursor-pointer"
+                      >
+                        Reset Default
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
