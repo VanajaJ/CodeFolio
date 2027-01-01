@@ -367,33 +367,7 @@ export default function PortfolioEditor({
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-mono text-slate-500">About Bio</label>
-                <textarea
-                  rows={4}
-                  className={inputCls}
-                  value={data.profile.bio}
-                  onChange={(e) => updateProfile('bio', e.target.value)}
-                />
-              </div>
-
               <div className="grid sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-slate-500">Location</label>
-                  <input
-                    className={inputCls}
-                    value={data.profile.location}
-                    onChange={(e) => updateProfile('location', e.target.value)}
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-slate-500">Email</label>
-                  <input
-                    className={inputCls}
-                    value={data.profile.email}
-                    onChange={(e) => updateProfile('email', e.target.value)}
-                  />
-                </div>
                 <div className="space-y-1">
                   <label className="text-xs font-mono text-slate-500">GitHub URL</label>
                   <input
@@ -553,6 +527,15 @@ export default function PortfolioEditor({
                     value={data.profile.city || ''}
                     onChange={(e) => updateProfile('city', e.target.value)}
                     placeholder="Remote · India"
+                  />
+                </div>
+                <div className="space-y-1 sm:col-span-2">
+                  <label className="text-xs font-mono text-slate-500">Email</label>
+                  <input
+                    className={inputCls}
+                    value={data.profile.email}
+                    onChange={(e) => updateProfile('email', e.target.value)}
+                    placeholder="hello@vanaja.dev"
                   />
                 </div>
               </div>
