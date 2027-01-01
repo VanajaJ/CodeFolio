@@ -114,7 +114,7 @@ export default function Hero({ profile }) {
   return (
     <section
       id="top"
-      className="relative pt-24 pb-6 sm:pt-28 sm:pb-8 overflow-hidden"
+      className="relative pt-24 pb-16 sm:pt-28 sm:pb-24 overflow-hidden"
     >
       {/* Ambient Gradient Orbs */}
       <div

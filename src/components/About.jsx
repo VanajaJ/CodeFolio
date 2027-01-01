@@ -23,7 +23,7 @@ const PILLARS = [
 
 export default function About({ profile }) {
   return (
-    <section id="about" className="py-5 sm:py-6 scroll-mt-20">
+    <section id="about" className="pt-10 pb-6 sm:pt-14 sm:pb-8 scroll-mt-20">
       <div className="w-full px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
