@@ -7,11 +7,11 @@ import {
   Terminal,
   Pencil,
   Lock,
-  User,
-  Code2,
-  FolderGit2,
-  Briefcase,
-  Mail,
+  Sparkles,
+  Cpu,
+  Layers,
+  Award,
+  MessageSquare,
 } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -19,7 +19,7 @@ const NAV_LINKS = [
     id: 'about',
     label: 'About',
     href: '#about',
-    icon: User,
+    icon: Sparkles,
     activeClass:
       'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/40 shadow-sm shadow-indigo-500/15',
   },
@@ -27,7 +27,7 @@ const NAV_LINKS = [
     id: 'skills',
     label: 'Skills',
     href: '#skills',
-    icon: Code2,
+    icon: Cpu,
     activeClass:
       'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/40 shadow-sm shadow-cyan-500/15',
   },
@@ -35,7 +35,7 @@ const NAV_LINKS = [
     id: 'projects',
     label: 'Projects',
     href: '#projects',
-    icon: FolderGit2,
+    icon: Layers,
     activeClass:
       'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/40 shadow-sm shadow-purple-500/15',
   },
@@ -43,7 +43,7 @@ const NAV_LINKS = [
     id: 'timeline',
     label: 'Experience',
     href: '#timeline',
-    icon: Briefcase,
+    icon: Award,
     activeClass:
       'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/40 shadow-sm shadow-emerald-500/15',
   },
@@ -51,7 +51,7 @@ const NAV_LINKS = [
     id: 'contact',
     label: 'Contact',
     href: '#contact',
-    icon: Mail,
+    icon: MessageSquare,
     activeClass:
       'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/40 shadow-sm shadow-rose-500/15',
   },
