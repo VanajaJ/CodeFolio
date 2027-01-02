@@ -36,6 +36,7 @@ export default function PortfolioEditor({
   data,
   onChange,
   onReset,
+  dbStatus = 'local',
 }) {
   const [activeTab, setActiveTab] = useState('profile');
   const [copiedExport, setCopiedExport] = useState(false);
@@ -235,7 +236,10 @@ export default function PortfolioEditor({
           <div>
             <h2 className="text-lg font-bold">Customize CodeFolio</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Changes save automatically in your browser.
+              {dbStatus === 'saved' && 'Synced with MongoDB Atlas & browser.'}
+              {dbStatus === 'saving' && 'Saving to MongoDB Atlas...'}
+              {dbStatus === 'local' && 'Saved in browser (connect MongoDB API to sync).'}
+              {dbStatus === 'error' && 'MongoDB sync error — saved locally.'}
             </p>
           </div>
           <div className="flex items-center gap-2">

@@ -1,18 +1,28 @@
 import { useState } from 'react';
 import { Send, Mail, Copy, Check, CheckCircle2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, XIcon } from './BrandIcons';
+import { sendContactMessage } from '../utils/api';
 
 export default function Contact({ profile }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
-    setSubmitted(true);
-    setForm({ name: '', email: '', message: '' });
-    setTimeout(() => setSubmitted(false), 4500);
+    setSending(true);
+    try {
+      await sendContactMessage(form);
+    } catch {
+      // Fallback gracefully if API server is offline
+    } finally {
+      setSending(false);
+      setSubmitted(true);
+      setForm({ name: '', email: '', message: '' });
+      setTimeout(() => setSubmitted(false), 4500);
+    }
   };
 
   const handleCopyEmail = () => {
@@ -170,9 +180,10 @@ export default function Contact({ profile }) {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 shadow-lg shadow-indigo-500/25 hover:opacity-95 hover:-translate-y-0.5 transition-all cursor-pointer"
+                  disabled={sending}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 shadow-lg shadow-indigo-500/25 hover:opacity-95 hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-60"
                 >
-                  Send Message
+                  {sending ? 'Sending...' : 'Send Message'}
                   <Send className="w-4 h-4" />
                 </button>
 

@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import ScrollButton from './components/ScrollButton';
 import Reveal from './components/Reveal';
 import PortfolioEditor from './components/PortfolioEditor';
+import { fetchPortfolioFromDB, savePortfolioToDB } from './utils/api';
 import {
   PROFILE,
   SKILLS,
@@ -77,6 +78,7 @@ export default function App() {
   const [unlockModalOpen, setUnlockModalOpen] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
+  const [dbStatus, setDbStatus] = useState('local'); // 'local' | 'saving' | 'saved' | 'error'
 
   useEffect(() => {
     const root = document.documentElement;
@@ -95,6 +97,43 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [portfolioData]);
+
+  // Load saved portfolio from MongoDB Atlas on mount (if API is running)
+  useEffect(() => {
+    let cancelled = false;
+    fetchPortfolioFromDB()
+      .then((remote) => {
+        if (!cancelled && remote && remote.profile) {
+          setPortfolioData((prev) => ({
+            ...prev,
+            ...remote,
+            profile: { ...prev.profile, ...remote.profile },
+          }));
+          setDbStatus('saved');
+        }
+      })
+      .catch(() => {
+        // Fallback silently to localStorage / default data
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Auto-save owner edits to MongoDB Atlas (debounced)
+  useEffect(() => {
+    if (!isOwner) return;
+    const timer = setTimeout(async () => {
+      try {
+        setDbStatus('saving');
+        const res = await savePortfolioToDB(portfolioData, OWNER_PIN);
+        setDbStatus(res?.saved ? 'saved' : 'local');
+      } catch {
+        setDbStatus('local');
+      }
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [portfolioData, isOwner]);
 
   // Owner-only shortcut: Ctrl+Shift+E (or ?admin=1 in URL)
   useEffect(() => {
@@ -200,6 +239,7 @@ export default function App() {
           data={portfolioData}
           onChange={setPortfolioData}
           onReset={handleReset}
+          dbStatus={dbStatus}
         />
       )}
 
