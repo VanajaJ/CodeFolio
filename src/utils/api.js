@@ -4,7 +4,8 @@ export async function fetchPortfolioFromDB() {
   if (!API_URL) return null;
   const res = await fetch(`${API_URL}/api/portfolio`);
   if (!res.ok) return null;
-  return res.json();
+  const data = await res.json();
+  return data?.profile ? data : null;
 }
 
 export async function savePortfolioToDB(data, pin) {

@@ -47,7 +47,7 @@ app.get('/api/portfolio', async (_req, res) => {
   try {
     const doc = await Portfolio.findOne({ key: 'main' }).lean();
     if (!doc) {
-      return res.status(404).json({ error: 'Portfolio not initialized yet' });
+      return res.json({ initialized: false });
     }
     res.json({
       profile: doc.profile,
