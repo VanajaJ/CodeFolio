@@ -1,11 +1,20 @@
-import { useState, useEffect } from 'react';
-import { ExternalLink, X, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import {
+  ExternalLink,
+  X,
+  CheckCircle2,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import { PROJECT_CATEGORIES } from '../data/portfolioData';
 
 export default function Projects({ projects }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const sliderRef = useRef(null);
 
   const filteredProjects =
     activeCategory === 'All'
@@ -19,6 +28,37 @@ export default function Projects({ projects }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // Reset slider position when category changes
+  useEffect(() => {
+    if (sliderRef.current) {
+      sliderRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  }, [activeCategory]);
+
+  const slideBy = (direction) => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector('article');
+    const step = firstCard ? firstCard.offsetWidth + 20 : 280;
+
+    if (direction === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (direction === -1 && el.scrollLeft <= 8) {
+      el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+  };
+
+  // Smooth auto-slide animation (pauses on hover or when modal is open)
+  useEffect(() => {
+    if (isPaused || selectedProject || filteredProjects.length <= 1) return;
+    const timer = setInterval(() => {
+      slideBy(1);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [isPaused, selectedProject, filteredProjects.length]);
 
   return (
     <section id="projects" className="py-5 sm:py-6 scroll-mt-20">
@@ -59,16 +99,44 @@ export default function Projects({ projects }) {
           </div>
         </div>
 
-        {/* Staggered Gallery Grid: 2 mobile, 3 tablet, 5 desktop */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 items-start">
-          {filteredProjects.map((project, idx) => (
-            <article
-              key={project.id}
-              onClick={() => setSelectedProject(project)}
-              className={`group cursor-pointer space-y-2.5 transition-transform duration-300 hover:-translate-y-1 ${
-                idx % 2 === 1 ? 'lg:mt-10' : ''
-              }`}
+        {/* Single-Row Staggered Slider: 2 mobile, 3 tablet, 5 desktop */}
+        <div
+          className="relative"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          {/* Slider Controls */}
+          <div className="flex items-center justify-end gap-2 mb-4">
+            <button
+              type="button"
+              onClick={() => slideBy(-1)}
+              aria-label="Previous project"
+              className="w-9 h-9 rounded-full glass glass-hover flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer"
             >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => slideBy(1)}
+              aria-label="Next project"
+              className="w-9 h-9 rounded-full glass glass-hover flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div
+            ref={sliderRef}
+            className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-4 items-start"
+          >
+            {filteredProjects.map((project, idx) => (
+              <article
+                key={project.id}
+                onClick={() => setSelectedProject(project)}
+                className={`group shrink-0 snap-start w-[calc(50%-8px)] md:w-[calc(33.333%-14px)] lg:w-[calc(20%-16px)] cursor-pointer space-y-2.5 transition-transform duration-300 hover:-translate-y-1 ${
+                  idx % 2 === 1 ? 'lg:mt-10' : ''
+                }`}
+              >
               {/* Compact Rounded Visual Card */}
               <div
                 className={`relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-br ${project.gradient} border border-slate-200/60 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-black/30`}
@@ -125,6 +193,7 @@ export default function Projects({ projects }) {
               </div>
             </article>
           ))}
+          </div>
         </div>
       </div>
 
