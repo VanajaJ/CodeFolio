@@ -59,68 +59,69 @@ export default function Projects({ projects }) {
           </div>
         </div>
 
-        {/* Project Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => (
+        {/* Staggered Gallery Grid (matching reference layout) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 items-start">
+          {filteredProjects.map((project, idx) => (
             <article
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="group glass glass-hover rounded-2xl p-6 flex flex-col justify-between cursor-pointer"
+              className={`group cursor-pointer space-y-3.5 transition-transform duration-300 hover:-translate-y-1 ${
+                idx % 2 === 1 ? 'lg:mt-10' : ''
+              }`}
             >
-              <div className="space-y-4">
-                {/* Visual Banner */}
-                <div
-                  className={`h-36 rounded-xl bg-gradient-to-br ${project.gradient} border border-white/10 p-4 flex flex-col justify-between relative overflow-hidden`}
-                >
-                  {project.image && (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
-                    />
-                  )}
-                  <div className="flex items-center justify-between relative z-10">
-                    <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium bg-white/70 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-200">
-                      {project.category}
-                    </span>
-                    <span className="font-mono text-xs text-slate-600 dark:text-slate-300 bg-white/60 dark:bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-md">
-                      {project.year}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between relative z-10">
-                    <span className="font-mono text-xs text-slate-700 dark:text-slate-200 opacity-80 bg-white/60 dark:bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-md">
-                      /{project.id}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-slate-700 dark:text-slate-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </div>
+              {/* Clean Rounded Visual Card */}
+              <div
+                className={`relative aspect-[4/4] w-full rounded-2xl overflow-hidden bg-gradient-to-br ${project.gradient} border border-slate-200/60 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-black/30`}
+              >
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
+                ) : (
+                  <div className="w-full h-full p-6 flex flex-col justify-between">
+                    <div className="flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-white/75 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-200">
+                        {project.category}
+                      </span>
+                      <span className="font-mono text-xs text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-black/35 backdrop-blur-md px-2.5 py-1 rounded-full">
+                        {project.year}
+                      </span>
+                    </div>
 
-                {/* Info */}
-                <div>
-                  <h3 className="text-lg font-bold group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
-                    {project.shortDesc}
-                  </p>
-                </div>
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.slice(0, 3).map((t) => (
+                          <span
+                            key={t}
+                            className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/70 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-200"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="font-mono text-xs text-slate-700 dark:text-slate-200 opacity-85">
+                          /{project.id}
+                        </span>
+                        <span className="w-8 h-8 rounded-full bg-white/80 dark:bg-black/45 backdrop-blur-md flex items-center justify-center text-slate-800 dark:text-white group-hover:scale-110 transition-transform">
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Tech Tags */}
-              <div className="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/[0.06] flex flex-wrap gap-1.5">
-                {project.tech.slice(0, 3).map((t) => (
-                  <span
-                    key={t}
-                    className="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-200/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300"
-                  >
-                    {t}
-                  </span>
-                ))}
-                {project.tech.length > 3 && (
-                  <span className="px-2 py-0.5 rounded-md text-xs font-mono text-slate-500 dark:text-slate-400">
-                    +{project.tech.length - 3}
-                  </span>
-                )}
+              {/* Minimalist Title & Designation/Subtitle Below */}
+              <div className="px-1 space-y-1">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1">
+                  {project.category} · {project.shortDesc}
+                </p>
               </div>
             </article>
           ))}
