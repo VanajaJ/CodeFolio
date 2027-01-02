@@ -59,19 +59,19 @@ export default function Projects({ projects }) {
           </div>
         </div>
 
-        {/* Staggered Gallery Grid (matching reference layout) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 items-start">
+        {/* Staggered Gallery Grid: 2 mobile, 3 tablet, 5 desktop */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 items-start">
           {filteredProjects.map((project, idx) => (
             <article
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className={`group cursor-pointer space-y-3.5 transition-transform duration-300 hover:-translate-y-1 ${
+              className={`group cursor-pointer space-y-2.5 transition-transform duration-300 hover:-translate-y-1 ${
                 idx % 2 === 1 ? 'lg:mt-10' : ''
               }`}
             >
-              {/* Clean Rounded Visual Card */}
+              {/* Compact Rounded Visual Card */}
               <div
-                className={`relative aspect-[4/4] w-full rounded-2xl overflow-hidden bg-gradient-to-br ${project.gradient} border border-slate-200/60 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-black/30`}
+                className={`relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-br ${project.gradient} border border-slate-200/60 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-black/30`}
               >
                 {project.image ? (
                   <img
@@ -80,33 +80,33 @@ export default function Projects({ projects }) {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                 ) : (
-                  <div className="w-full h-full p-6 flex flex-col justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-white/75 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-200">
+                  <div className="w-full h-full p-3.5 sm:p-4 flex flex-col justify-between">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-white/75 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-200 truncate">
                         {project.category}
                       </span>
-                      <span className="font-mono text-xs text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-black/35 backdrop-blur-md px-2.5 py-1 rounded-full">
+                      <span className="font-mono text-[10px] text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-black/35 backdrop-blur-md px-2 py-0.5 rounded-full shrink-0">
                         {project.year}
                       </span>
                     </div>
 
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tech.slice(0, 3).map((t) => (
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap gap-1">
+                        {project.tech.slice(0, 2).map((t) => (
                           <span
                             key={t}
-                            className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/70 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-200"
+                            className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/70 dark:bg-black/40 backdrop-blur-md text-slate-800 dark:text-slate-200"
                           >
                             {t}
                           </span>
                         ))}
                       </div>
-                      <div className="flex items-center justify-between pt-1">
-                        <span className="font-mono text-xs text-slate-700 dark:text-slate-200 opacity-85">
+                      <div className="flex items-center justify-between pt-0.5">
+                        <span className="font-mono text-[10px] text-slate-700 dark:text-slate-200 opacity-85 truncate">
                           /{project.id}
                         </span>
-                        <span className="w-8 h-8 rounded-full bg-white/80 dark:bg-black/45 backdrop-blur-md flex items-center justify-center text-slate-800 dark:text-white group-hover:scale-110 transition-transform">
-                          <ArrowUpRight className="w-4 h-4" />
+                        <span className="w-7 h-7 rounded-full bg-white/80 dark:bg-black/45 backdrop-blur-md flex items-center justify-center text-slate-800 dark:text-white group-hover:scale-110 transition-transform shrink-0">
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
                     </div>
@@ -114,13 +114,13 @@ export default function Projects({ projects }) {
                 )}
               </div>
 
-              {/* Minimalist Title & Designation/Subtitle Below */}
-              <div className="px-1 space-y-1">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              {/* Minimalist Title & Subtitle Below */}
+              <div className="px-0.5 space-y-0.5">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
                   {project.title}
                 </h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-1">
-                  {project.category} · {project.shortDesc}
+                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  {project.category} · {project.year}
                 </p>
               </div>
             </article>

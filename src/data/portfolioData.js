@@ -178,24 +178,6 @@ export const PROJECTS = [
     repoUrl: 'https://github.com',
     year: '2025',
   },
-  {
-    id: 'folio-engine',
-    title: 'Minimalist Weather & Focus',
-    category: 'Frontend',
-    shortDesc: 'Ambient Pomodoro & weather companion with dynamic glassmorphic themes.',
-    fullDesc:
-      'A calm productivity web app combining ambient focus timers, task checklists, and live weather-reactive gradients.',
-    tech: ['React', 'Vite', 'OpenWeather API', 'CSS'],
-    gradient: 'from-emerald-500/20 via-cyan-500/20 to-sky-500/20',
-    highlights: [
-      'Dynamic gradients synced to local time & weather',
-      'Persistent local storage for tasks and streaks',
-      'Responsive mobile-first layout',
-    ],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com',
-    year: '2024',
-  },
 ];
 
 export const TIMELINE = [
