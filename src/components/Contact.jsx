@@ -38,9 +38,6 @@ export default function Contact({ profile }) {
           {/* Left Info */}
           <div className="lg:col-span-5 min-w-0 space-y-6">
             <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">
-                05 / Contact
-              </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
                 Let&apos;s build something{' '}
                 <span className="gradient-text">together</span>

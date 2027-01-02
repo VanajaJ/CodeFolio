@@ -16,9 +16,6 @@ export default function Timeline({ timeline }) {
       <div className="w-full px-5 sm:px-8 lg:px-12 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="space-y-3">
-            <span className="font-mono text-xs uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold">
-              04 / Journey
-            </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
               Experience &amp; <span className="gradient-text">education</span>
             </h2>
