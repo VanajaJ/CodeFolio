@@ -96,9 +96,13 @@ app.get('/api/contact', requireOwnerPin, async (_req, res) => {
 });
 
 async function start() {
-  if (!MONGODB_URI || MONGODB_URI.includes('<username>')) {
+  if (
+    !MONGODB_URI ||
+    MONGODB_URI.includes('<') ||
+    MONGODB_URI.includes('>')
+  ) {
     console.error(
-      'Missing valid MONGODB_URI in .env. Add your MongoDB Atlas connection string first.'
+      'Invalid MONGODB_URI in .env: remove all < > angle brackets and paste the exact URI from Atlas -> Connect -> Drivers.'
     );
     process.exit(1);
   }
