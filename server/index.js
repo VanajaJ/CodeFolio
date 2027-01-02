@@ -8,7 +8,7 @@ import Portfolio from './models/Portfolio.js';
 import ContactMessage from './models/ContactMessage.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
+dotenv.config({ path: path.resolve(__dirname, '../.env'), override: true });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -25,6 +25,15 @@ function requireOwnerPin(req, res, next) {
   }
   next();
 }
+
+app.get('/', (_req, res) => {
+  res.json({
+    ok: true,
+    service: 'CodeFolio API',
+    dbConnected: mongoose.connection.readyState === 1,
+    endpoints: ['/api/health', '/api/portfolio', '/api/contact'],
+  });
+});
 
 app.get('/api/health', (_req, res) => {
   res.json({
